@@ -1,0 +1,73 @@
+plugins {
+    id("java")
+    id("io.qameta.allure") version "2.12.0"
+}
+
+group = "org.example"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+val allureVersion = "2.32.0"
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8"
+}
+
+dependencies {
+    // ═══════════════════════════════════════
+    //  JUnit 5
+    // ═══════════════════════════════════════
+    testImplementation(platform("org.junit:junit-bom:5.10.2"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("org.junit.jupiter:junit-jupiter-params")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    // ═══════════════════════════════════════
+    //  Selenide
+    // ═══════════════════════════════════════
+    testImplementation("com.codeborne:selenide:7.14.0")
+
+    // ═══════════════════════════════════════
+    //  Jackson
+    // ═══════════════════════════════════════
+    testImplementation("com.fasterxml.jackson.core:jackson-databind:2.17.0")
+
+    // ═══════════════════════════════════════
+    //  Allure
+    // ═══════════════════════════════════════
+    testImplementation("io.qameta.allure:allure-junit5:$allureVersion")
+    testImplementation("io.qameta.allure:allure-selenide:$allureVersion")
+    testImplementation("io.qameta.allure:allure-rest-assured:$allureVersion")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    ignoreFailures = true
+    jvmArgs("-Dfile.encoding=UTF-8")
+    systemProperty("file.encoding", "UTF-8")
+}
+
+allure {
+    version.set(allureVersion)
+
+    adapter {
+        allureJavaVersion.set(allureVersion)
+        aspectjVersion.set("1.9.23")
+        autoconfigure.set(true)
+        autoconfigureListeners.set(true)
+        aspectjWeaver.set(true)
+
+        frameworks {
+            junit5 {
+                enabled.set(true)
+            }
+        }
+    }
+
+    report {
+        dependsOnTests.set(true)
+    }
+}

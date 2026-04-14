@@ -65,6 +65,8 @@ tasks.register<Test>("negativeTest") {
     }
     group = "verification"
     description = "Run negative tests"
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
 }
 
 tasks.register<Test>("positiveTest") {
@@ -73,6 +75,8 @@ tasks.register<Test>("positiveTest") {
     }
     group = "verification"
     description = "Run positive tests"
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
 }
 
 tasks.register<Test>("skippedTest") {
@@ -81,6 +85,8 @@ tasks.register<Test>("skippedTest") {
     }
     group = "verification"
     description = "Run skipped tests"
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
 }
 
 tasks.register<Test>("brokenTest") {
@@ -89,6 +95,8 @@ tasks.register<Test>("brokenTest") {
     }
     group = "verification"
     description = "Run broken tests"
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
 }
 
 allure {

@@ -1,3 +1,5 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+
 plugins {
     id("java")
     id("io.qameta.allure") version "2.12.0"
@@ -48,6 +50,45 @@ tasks.test {
     ignoreFailures = true
     jvmArgs("-Dfile.encoding=UTF-8")
     systemProperty("file.encoding", "UTF-8")
+
+    testLogging {
+        lifecycle {
+            events("started", "skipped", "failed", "standard_error", "standard_out")
+            exceptionFormat = TestExceptionFormat.SHORT
+        }
+    }
+}
+
+tasks.register<Test>("negativeTest") {
+    useJUnitPlatform {
+        includeTags("negative")
+    }
+    group = "verification"
+    description = "Run negative tests"
+}
+
+tasks.register<Test>("positiveTest") {
+    useJUnitPlatform {
+        includeTags("positive")
+    }
+    group = "verification"
+    description = "Run positive tests"
+}
+
+tasks.register<Test>("skippedTest") {
+    useJUnitPlatform {
+        includeTags("skipped")
+    }
+    group = "verification"
+    description = "Run skipped tests"
+}
+
+tasks.register<Test>("brokenTest") {
+    useJUnitPlatform {
+        includeTags("broken")
+    }
+    group = "verification"
+    description = "Run broken tests"
 }
 
 allure {
